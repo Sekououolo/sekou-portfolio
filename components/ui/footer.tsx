@@ -1,9 +1,7 @@
 import { profile } from "@/data/profile";
+import CopyrightYear from "@/components/ui/copyright-year";
 
 export default function Footer() {
-  // L'année est calculée au moment du rendu, pour ne jamais être périmée.
-  const year = new Date().getFullYear();
-
   return (
     <footer className="border-t border-muted/30">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 md:flex-row md:items-center md:justify-between">
@@ -19,10 +17,7 @@ export default function Footer() {
         <nav aria-label="Liens utiles">
           <ul className="flex flex-wrap gap-6 text-sm text-foreground/80">
             <li>
-              <a
-                href={`mailto:${profile.email}`}
-                className="hover:text-accent"
-              >
+              <a href={`mailto:${profile.email}`} className="hover:text-accent">
                 Email
               </a>
             </li>
@@ -59,7 +54,7 @@ export default function Footer() {
         </nav>
 
         <p className="text-sm text-foreground/60">
-          © {year} {profile.name}. Tous droits réservés.
+          © <CopyrightYear /> {profile.name}. Tous droits réservés.
         </p>
       </div>
     </footer>
