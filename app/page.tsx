@@ -1,4 +1,5 @@
 import Navigation from "@/components/ui/navigation";
+import Footer from "@/components/ui/footer";
 import About from "@/components/sections/about";
 import Projects from "@/components/sections/projects";
 import Skills from "@/components/sections/skills";
@@ -29,6 +30,7 @@ export default function Home() {
         <Education />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }
