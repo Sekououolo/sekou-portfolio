@@ -19,10 +19,24 @@
   --font-display: var(--font-space-grotesk);
 }
 
+html {
+  /* La barre fixe fait 4rem (h-16). On ajoute une marge pour que le titre
+     d'une section ne soit pas collé à la barre après un clic de navigation. */
+  scroll-padding-top: 5rem;
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Accessibilité : les personnes qui réduisent les animations ne subissent pas le défilement doux */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Accessibilité clavier : contour visible sur les éléments focalisés */
