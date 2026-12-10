@@ -1,5 +1,6 @@
 import Navigation from "@/components/ui/navigation";
 import About from "@/components/sections/about";
+import Projects from "@/components/sections/projects";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         </section>
 
         <About />
+        <Projects />
       </main>
     </>
   );
