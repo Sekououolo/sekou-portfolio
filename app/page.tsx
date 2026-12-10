@@ -1,6 +1,7 @@
 import Navigation from "@/components/ui/navigation";
 import About from "@/components/sections/about";
 import Projects from "@/components/sections/projects";
+import Skills from "@/components/sections/skills";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
 
         <About />
         <Projects />
+        <Skills />
       </main>
     </>
   );
