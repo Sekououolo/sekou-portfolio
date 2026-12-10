@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
@@ -24,14 +25,15 @@ export default function Projects() {
             className="flex flex-col rounded-2xl border border-muted/30 p-6"
           >
             {project.image ? (
-              <img
-                src={project.image}
-                alt={`Aperçu de ${project.name}`}
-                width={1200}
-                height={675}
-                loading="lazy"
-                className="mb-6 aspect-video w-full rounded-xl object-cover"
-              />
+              <div className="relative mb-6 aspect-video w-full overflow-hidden rounded-xl">
+                <Image
+                  src={project.image}
+                  alt={`Aperçu de ${project.name}`}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             ) : (
               <div
                 aria-hidden="true"
