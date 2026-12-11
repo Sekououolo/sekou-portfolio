@@ -1,6 +1,7 @@
 import Navigation from "@/components/ui/navigation";
 import Footer from "@/components/ui/footer";
 import SceneLoader from "@/components/3d/scene-loader";
+import ScrollReveal from "@/components/ui/scroll-reveal";
 import About from "@/components/sections/about";
 import Projects from "@/components/sections/projects";
 import Skills from "@/components/sections/skills";
@@ -37,11 +38,21 @@ export default function Home() {
           </section>
         </div>
 
-        <About />
-        <Projects />
-        <Skills />
-        <Education />
-        <Contact />
+        <ScrollReveal>
+          <About />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Projects />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Skills />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Education />
+        </ScrollReveal>
+        <ScrollReveal>
+          <Contact />
+        </ScrollReveal>
       </main>
       <Footer />
     </>
