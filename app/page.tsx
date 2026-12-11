@@ -1,4 +1,5 @@
 import Navigation from "@/components/ui/navigation";
+import ScrollProgress from "@/components/ui/scroll-progress";
 import Footer from "@/components/ui/footer";
 import SceneLoader from "@/components/3d/scene-loader";
 import ScrollReveal from "@/components/ui/scroll-reveal";
@@ -11,6 +12,7 @@ import Contact from "@/components/sections/contact";
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <Navigation />
       <main id="accueil">
         <div id="hero-scroll" className="relative h-[220vh]">
