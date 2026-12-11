@@ -55,7 +55,7 @@ export default function Navigation() {
               <a
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="block py-2 text-foreground/80 transition-colors hover:text-accent md:py-0"
+                className="relative block py-2 text-foreground/80 transition-colors hover:text-accent md:py-0 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
               >
                 {link.label}
               </a>

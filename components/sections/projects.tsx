@@ -22,7 +22,7 @@ export default function Projects() {
         {projects.map((project) => (
           <li
             key={project.slug}
-            className="flex flex-col rounded-2xl border border-muted/30 p-6"
+            className="flex flex-col rounded-2xl border border-muted/30 p-6 transition-[transform,border-color,box-shadow] duration-300 focus-within:border-accent hover:border-accent motion-safe:hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(230,75,54,0.15)]"
           >
             {project.image ? (
               <div className="relative mb-6 aspect-video w-full overflow-hidden rounded-xl">
