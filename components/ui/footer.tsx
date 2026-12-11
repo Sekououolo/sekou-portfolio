@@ -53,9 +53,34 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <p className="text-sm text-foreground/60">
-          © <CopyrightYear /> {profile.name}. Tous droits réservés.
-        </p>
+        <div className="space-y-2 text-sm text-foreground/60 md:text-right">
+          <p>
+            © <CopyrightYear /> {profile.name}. Tous droits réservés.
+          </p>
+          <p className="text-xs">
+            Modèle 3D « Standing Desk » par dook, sous licence{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-accent"
+            >
+              CC BY 4.0
+              <span className="sr-only"> (nouvel onglet)</span>
+            </a>
+            , via{" "}
+            <a
+              href="https://poly.pizza/m/uxlo5ge0pw"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-accent"
+            >
+              poly.pizza
+              <span className="sr-only"> (nouvel onglet)</span>
+            </a>
+            .
+          </p>
+        </div>
       </div>
     </footer>
   );
