@@ -1,9 +1,10 @@
 "use client";
 
-import { Suspense, useMemo, useRef, useState, type MutableRefObject } from "react";
+import { Suspense, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, useGLTF } from "@react-three/drei";
-import { Box3, BoxHelper, PerspectiveCamera, Vector3 } from "three";
+import { Box3, PerspectiveCamera, Vector3 } from "three";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 // Nom du groupe des écrans, relevé dans le modèle.
 const SCREEN_NAME = "Dual_Monitors_on_sit-stand_arm";
@@ -13,8 +14,6 @@ const FLIP_SCREEN_FACING = false;
 const START_MARGIN = 1.15;
 // Distance finale, en multiple de la taille des écrans.
 const ZOOM_FACTOR = 1.4;
-// Mode diagnostic : cadres colorés et valeurs affichées. Mettre à false ensuite.
-const DEBUG = false;
 
 type Plan = {
   start: Vector3;
@@ -23,22 +22,14 @@ type Plan = {
   screenCenter: Vector3;
 };
 
-const fmt = (v: Vector3) =>
-  `${v.x.toFixed(2)}, ${v.y.toFixed(2)}, ${v.z.toFixed(2)}`;
-
 function Desk() {
   const { scene } = useGLTF("/models/bureau-debout.glb");
   return <primitive object={scene} />;
 }
 
-function CameraRig({
-  progress,
-  onInfo,
-}: {
-  progress: MutableRefObject<number>;
-  onInfo: (text: string) => void;
-}) {
+function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
   const { camera, scene } = useThree();
+  const reducedMotion = useReducedMotion();
   const plan = useRef<Plan | null>(null);
   const pos = useMemo(() => new Vector3(), []);
   const look = useMemo(() => new Vector3(), []);
@@ -79,24 +70,11 @@ function CameraRig({
         .addScaledVector(facing, screenMax * ZOOM_FACTOR);
 
       plan.current = { start, end, sceneCenter, screenCenter };
-
-      if (DEBUG) {
-        scene.add(new BoxHelper(screen, 0xffff00)); // jaune : les écrans
-        scene.add(new BoxHelper(scene, 0xff0000)); // rouge : tout le modèle
-        onInfo(
-          [
-            `modèle     centre ${fmt(sceneCenter)} | taille ${fmt(sceneSize)}`,
-            `écrans     centre ${fmt(screenCenter)} | taille ${fmt(screenSize)}`,
-            `direction  ${fmt(facing)}`,
-            `départ     ${fmt(start)} (recul ${fitDistance.toFixed(2)})`,
-            `fin        ${fmt(end)}`,
-          ].join("\n")
-        );
-      }
     }
 
     const p = plan.current;
-    const t = progress.current;
+    // Préférence « réduire les animations » : la caméra reste sur le cadrage de départ.
+    const t = reducedMotion ? 0 : progress.current;
     const eased = t * t * (3 - 2 * t);
 
     pos.lerpVectors(p.start, p.end, eased);
@@ -113,31 +91,21 @@ export default function DeskScene({
 }: {
   progress: MutableRefObject<number>;
 }) {
-  const [info, setInfo] = useState("");
-
   return (
-    <>
-      <Canvas
-        camera={{ position: [0, 1.6, 4.5], fov: 40 }}
-        dpr={[1, 2]}
-        gl={{ alpha: true, antialias: true }}
-        style={{ background: "transparent" }}
-        onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
-      >
-        <ambientLight intensity={0.35} />
-        <directionalLight position={[3, 5, 3]} intensity={1.4} />
-        <Suspense fallback={null}>
-          <Desk />
-          <CameraRig progress={progress} onInfo={setInfo} />
-          <Environment preset="city" />
-        </Suspense>
-      </Canvas>
-
-      {DEBUG && info && (
-        <pre className="pointer-events-none absolute bottom-20 left-2 z-20 whitespace-pre bg-black/75 p-2 font-mono text-[11px] leading-tight text-white">
-          {info}
-        </pre>
-      )}
-    </>
+    <Canvas
+      camera={{ position: [0, 1.6, 4.5], fov: 40 }}
+      dpr={[1, 2]}
+      gl={{ alpha: true, antialias: true }}
+      style={{ background: "transparent" }}
+      onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
+    >
+      <ambientLight intensity={0.35} />
+      <directionalLight position={[3, 5, 3]} intensity={1.4} />
+      <Suspense fallback={null}>
+        <Desk />
+        <CameraRig progress={progress} />
+        <Environment preset="city" />
+      </Suspense>
+    </Canvas>
   );
 }
