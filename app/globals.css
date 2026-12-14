@@ -1,27 +1,35 @@
 @import "tailwindcss";
 
-/* Palette validée en phase 1 : identité sombre, constante */
+/* ───────── Tokens ───────── */
 :root {
-  --background: #101114;
+  --background: #080808;
   --foreground: #f1eee8;
-  --muted: #77777d;
-  --accent: #e64b36;
+  --muted: #8a8a90;
+  --accent: #ff5a1f;
+  --line: rgb(241 238 232 / 0.1);
+
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --fs-display: clamp(4.5rem, 16vw, 18rem);
+  --fs-title: clamp(2.5rem, 6vw, 6rem);
+  --fs-lead: clamp(1.125rem, 1.6vw, 1.5rem);
+
   color-scheme: dark;
 }
 
-/* Tokens Tailwind : bg-background, text-accent, font-display, etc. */
+/* Tokens Tailwind : bg-background, text-accent, border-line, font-display... */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-line: var(--line);
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
 }
 
+/* ───────── Base ───────── */
 html {
-  /* La barre fixe fait 4rem (h-16). On ajoute une marge pour que le titre
-     d'une section ne soit pas collé à la barre après un clic de navigation. */
+  /* La barre de navigation fait 4rem : les titres d'ancre ne doivent pas passer dessous. */
   scroll-padding-top: 5rem;
   scroll-behavior: smooth;
 }
@@ -30,17 +38,77 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Accessibilité : les personnes qui réduisent les animations ne subissent pas le défilement doux */
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ───────── Typographie ───────── */
+.t-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.t-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+
+.t-title {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.t-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: rgb(241 238 232 / 0.78);
+}
+
+/* ───────── Mise en page ───────── */
+.container-editorial {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.hairline {
+  border-top: 1px solid var(--line);
+}
+
+/* ───────── Préférence « réduire les animations » ───────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Accessibilité clavier : contour visible sur les éléments focalisés */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
