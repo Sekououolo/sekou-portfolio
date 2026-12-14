@@ -28,92 +28,86 @@
 }
 
 /* ───────── Base ───────── */
-html {
-  /* La barre de navigation fait 4rem : les titres d'ancre ne doivent pas passer dessous. */
-  scroll-padding-top: 5rem;
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--background);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* ───────── Typographie ───────── */
-.t-eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.t-display {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: var(--fs-display);
-  font-weight: 700;
-  line-height: 0.86;
-  letter-spacing: -0.05em;
-}
-
-.t-title {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: var(--fs-title);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-}
-
-.t-lead {
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: rgb(241 238 232 / 0.78);
-}
-
-/* ───────── Mise en page ───────── */
-.container-editorial {
-  width: 100%;
-  max-width: 88rem;
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.grid-12 {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 1.5rem);
-}
-
-.hairline {
-  border-top: 1px solid var(--line);
-}
-
-/* ───────── Préférence « réduire les animations » ───────── */
-@media (prefers-reduced-motion: reduce) {
+@layer base {
   html {
-    scroll-behavior: auto;
+    scroll-padding-top: 5rem;
+    scroll-behavior: smooth;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-/* ───────── Indicateur de défilement ───────── */
+/* ───────── Composants ─────────
+   Dans une couche de composants : une classe utilitaire (text-[…], border-b…)
+   peut toujours la remplacer dans le JSX. */
+@layer components {
+  .t-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .t-display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: var(--fs-display);
+    font-weight: 700;
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+  }
+
+  .t-title {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-size: var(--fs-title);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .t-lead {
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: rgb(241 238 232 / 0.78);
+  }
+
+  .container-editorial {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .hairline {
+    border-top: 1px solid var(--line);
+  }
+
+  .scroll-line {
+    animation: scroll-line 2.4s ease-in-out infinite;
+  }
+}
+
+/* ───────── Animations ───────── */
 @keyframes scroll-line {
   0% {
     transform: translateY(-100%);
@@ -121,10 +115,6 @@ body {
   100% {
     transform: translateY(200%);
   }
-}
-
-.scroll-line {
-  animation: scroll-line 2.4s ease-in-out infinite;
 }
 
 /* ───────── Curseur personnalisé : ordinateur uniquement ───────── */
@@ -149,5 +139,20 @@ body {
   html.has-cursor input,
   html.has-cursor textarea {
     cursor: text;
+  }
+}
+
+/* ───────── Préférence « réduire les animations » ───────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
