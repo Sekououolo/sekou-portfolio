@@ -1,7 +1,7 @@
 import Navigation from "@/components/ui/navigation";
 import CustomCursor from "@/components/ui/custom-cursor";
 import ScrollProgress from "@/components/ui/scroll-progress";
-import ScrollReveal from "@/components/ui/scroll-reveal";
+import ScrollMotion from "@/components/ui/scroll-motion";
 import Footer from "@/components/ui/footer";
 import Hero from "@/components/sections/hero";
 import About from "@/components/sections/about";
@@ -15,25 +15,15 @@ export default function Home() {
     <>
       <CustomCursor />
       <ScrollProgress />
+      <ScrollMotion />
       <Navigation />
       <main id="accueil">
         <Hero />
-
-        <ScrollReveal>
-          <About />
-        </ScrollReveal>
-        <ScrollReveal>
-          <Projects />
-        </ScrollReveal>
-        <ScrollReveal>
-          <Skills />
-        </ScrollReveal>
-        <ScrollReveal>
-          <Education />
-        </ScrollReveal>
-        <ScrollReveal>
-          <Contact />
-        </ScrollReveal>
+        <About />
+        <Projects />
+        <Skills />
+        <Education />
+        <Contact />
       </main>
       <Footer />
     </>
