@@ -1,4 +1,5 @@
 import Navigation from "@/components/ui/navigation";
+import CustomCursor from "@/components/ui/custom-cursor";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import Footer from "@/components/ui/footer";
@@ -12,6 +13,7 @@ import Contact from "@/components/sections/contact";
 export default function Home() {
   return (
     <>
+      <CustomCursor />
       <ScrollProgress />
       <Navigation />
       <main id="accueil">

@@ -126,3 +126,28 @@ body {
 .scroll-line {
   animation: scroll-line 2.4s ease-in-out infinite;
 }
+
+/* ───────── Curseur personnalisé : ordinateur uniquement ───────── */
+.cursor-dot,
+.cursor-ring {
+  display: none;
+}
+
+@media (pointer: fine) and (hover: hover) {
+  .cursor-dot,
+  .cursor-ring {
+    display: block;
+  }
+
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor [role="button"] {
+    cursor: none;
+  }
+
+  html.has-cursor input,
+  html.has-cursor textarea {
+    cursor: text;
+  }
+}
