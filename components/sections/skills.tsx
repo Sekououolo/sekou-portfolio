@@ -1,43 +1,51 @@
 import { skillCategories } from "@/data/skills";
 
+const pad = (n: number) => String(n + 1).padStart(2, "0");
+
 export default function Skills() {
   return (
     <section
       id="competences"
       aria-labelledby="competences-titre"
-      className="mx-auto w-full max-w-6xl px-6 py-24"
+      className="container-editorial hairline py-24 md:py-32"
     >
-      <p className="text-sm uppercase tracking-[0.3em] text-foreground/70">
-        03 — Compétences
-      </p>
-      <h2
-        id="competences-titre"
-        className="font-display mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl"
-      >
-        Ce que je maîtrise
-      </h2>
-
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {skillCategories.map((category) => (
-          <article
-            key={category.title}
-            className="rounded-2xl border border-muted/30 p-6"
+      <div className="grid-12 gap-y-14">
+        <div className="col-span-12 md:col-span-4">
+          <p className="t-eyebrow">03 — Compétences</p>
+          <h2
+            id="competences-titre"
+            className="t-title mt-4 text-[clamp(2.5rem,5vw,4.5rem)]"
           >
-            <h3 className="font-display text-lg font-bold text-foreground">
-              {category.title}
-            </h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <li
-                  key={skill}
-                  className="rounded-full border border-muted/50 px-3 py-1 text-sm text-foreground/80"
-                >
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+            Ce que je maîtrise
+          </h2>
+        </div>
+
+        <ul className="col-span-12 md:col-span-8 md:col-start-5 border-t border-line">
+          {skillCategories.map((category, index) => (
+            <li
+              key={category.title}
+              className="grid-12 gap-y-4 border-b border-line py-7 md:py-9"
+            >
+              <div className="col-span-12 flex items-baseline gap-4 md:col-span-4">
+                <span className="font-mono text-xs text-accent">
+                  {pad(index)}
+                </span>
+                <h3 className="font-display text-xl font-bold tracking-tight md:text-2xl">
+                  {category.title}
+                </h3>
+              </div>
+
+              <ul
+                aria-label={`Compétences : ${category.title}`}
+                className="col-span-12 flex flex-wrap gap-x-6 gap-y-2 text-base text-foreground/85 md:col-span-8 md:text-lg"
+              >
+                {category.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

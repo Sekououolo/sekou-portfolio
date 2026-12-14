@@ -5,31 +5,32 @@ export default function About() {
     <section
       id="a-propos"
       aria-labelledby="a-propos-titre"
-      className="mx-auto w-full max-w-6xl px-6 py-24"
+      className="container-editorial hairline py-24 md:py-32"
     >
-      <p className="text-sm uppercase tracking-[0.3em] text-foreground/70">
-        01 — À propos
-      </p>
-      <h2
-        id="a-propos-titre"
-        className="font-display mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl"
-      >
-        Qui je suis
-      </h2>
+      <div className="grid-12 gap-y-16">
+        <div className="col-span-12 md:col-span-4">
+          <p className="t-eyebrow">01 — À propos</p>
+          <h2
+            id="a-propos-titre"
+            className="t-title mt-4 text-[clamp(2.5rem,5vw,4.5rem)]"
+          >
+            Qui je suis
+          </h2>
+        </div>
 
-      <div className="mt-12 grid gap-12 md:grid-cols-[2fr_1fr]">
-        <div className="space-y-5 text-lg leading-relaxed text-foreground/80">
+        <div className="col-span-12 space-y-6 text-[1.05rem] leading-relaxed text-foreground/80 md:col-span-7 md:col-start-6 md:text-xl">
           {about.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </div>
 
-        <aside aria-label="Informations complémentaires" className="space-y-10">
+        <aside
+          aria-label="Informations complémentaires"
+          className="col-span-12 grid gap-10 border-t border-line pt-10 sm:grid-cols-2 md:col-span-7 md:col-start-6"
+        >
           <div>
-            <h3 className="font-display text-sm uppercase tracking-[0.2em] text-foreground/70">
-              Domaines d&apos;intérêt
-            </h3>
-            <ul className="mt-4 space-y-2 text-foreground/80">
+            <h3 className="t-eyebrow mb-4">Domaines d&apos;intérêt</h3>
+            <ul className="space-y-2 text-foreground/85">
               {about.interests.map((interest) => (
                 <li key={interest}>{interest}</li>
               ))}
@@ -37,15 +38,12 @@ export default function About() {
           </div>
 
           <div>
-            <h3 className="font-display text-sm uppercase tracking-[0.2em] text-foreground/70">
-              Langues
-            </h3>
-            <ul className="mt-4 space-y-2 text-foreground/80">
+            <h3 className="t-eyebrow mb-4">Langues</h3>
+            <ul className="space-y-2 text-foreground/85">
               {about.languages.map((language) => (
                 <li key={language.name}>
                   <span className="text-foreground">{language.name}</span>
-                  {" — "}
-                  {language.level}
+                  <span className="text-muted"> — {language.level}</span>
                 </li>
               ))}
             </ul>
