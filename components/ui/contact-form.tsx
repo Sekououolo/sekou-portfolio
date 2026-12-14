@@ -3,16 +3,18 @@
 import { useState, type FormEvent } from "react";
 import { profile } from "@/data/profile";
 
+// Champs en ligne fine : pas de cadre, pas d'arrondi.
 const fieldClass =
-  "mt-2 w-full rounded-lg border border-muted/50 bg-transparent px-4 py-3 text-foreground placeholder:text-foreground/50";
+  "peer mt-3 w-full border-0 border-b border-line bg-transparent px-0 py-3 text-lg text-foreground placeholder:text-muted focus:border-accent focus:outline-none focus-visible:outline-none";
+
+const labelClass = "t-eyebrow block";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  // Le navigateur ouvre le client mail de la personne, avec le message pré-rempli.
-  // Aucun message n'est envoyé depuis le site lui-même.
+  // Le navigateur ouvre le client mail avec le message pré-rempli. Rien n'est envoyé depuis le site.
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -25,9 +27,9 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate={false} className="space-y-6">
+    <form onSubmit={handleSubmit} className="grid gap-8 md:grid-cols-2">
       <div>
-        <label htmlFor="contact-nom" className="text-sm text-foreground/80">
+        <label htmlFor="contact-nom" className={labelClass}>
           Nom
         </label>
         <input
@@ -43,7 +45,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-email" className="text-sm text-foreground/80">
+        <label htmlFor="contact-email" className={labelClass}>
           Email
         </label>
         <input
@@ -58,27 +60,30 @@ export default function ContactForm() {
         />
       </div>
 
-      <div>
-        <label htmlFor="contact-message" className="text-sm text-foreground/80">
+      <div className="md:col-span-2">
+        <label htmlFor="contact-message" className={labelClass}>
           Message
         </label>
         <textarea
           id="contact-message"
           name="message"
-          rows={5}
+          rows={4}
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className={fieldClass}
+          className={`${fieldClass} resize-y`}
         />
       </div>
 
-      <button
-        type="submit"
-        className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
-      >
-        Préparer mon message
-      </button>
+      <div className="md:col-span-2">
+        <button
+          type="submit"
+          className="inline-flex items-center gap-3 border border-accent px-7 py-4 text-sm font-medium uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-accent hover:text-background"
+        >
+          Préparer mon message
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </form>
   );
 }

@@ -6,69 +6,64 @@ export default function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-titre"
-      className="mx-auto w-full max-w-6xl px-6 py-24"
+      className="container-editorial hairline py-24 md:py-32"
     >
-      <p className="text-sm uppercase tracking-[0.3em] text-foreground/70">
-        05 — Contact
-      </p>
-      <h2
-        id="contact-titre"
-        className="font-display mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl"
-      >
-        Parlons-en
-      </h2>
-      <p className="mt-4 max-w-xl text-lg text-foreground/80">
-        Une opportunité, un projet ou une question ? Écrivez-moi.
-      </p>
+      <div className="grid-12 gap-y-16">
+        <div className="col-span-12 md:col-span-8">
+          <p className="t-eyebrow">05 — Contact</p>
+          <h2
+            id="contact-titre"
+            className="t-display mt-4"
+            style={{ fontSize: "clamp(3rem, 9vw, 9rem)" }}
+          >
+            Parlons-en
+          </h2>
+          <p className="t-lead mt-8 max-w-xl">
+            Une opportunité, un projet ou une question : écrivez-moi.
+          </p>
+          <a
+            href={`mailto:${profile.email}`}
+            className="mt-10 inline-block break-all font-display text-[clamp(1.25rem,3vw,2.25rem)] font-bold text-foreground underline decoration-accent decoration-2 underline-offset-8 transition-colors hover:text-accent"
+          >
+            {profile.email}
+          </a>
+        </div>
 
-      <div className="mt-12 grid gap-12 md:grid-cols-[1fr_1.5fr]">
-        <div className="space-y-6 text-foreground/80">
-          <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-foreground/70">
-              Email
-            </p>
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-1 inline-block break-all text-foreground underline underline-offset-4 hover:text-accent"
-            >
-              {profile.email}
-            </a>
-          </div>
-
-          <div>
-            <p className="text-sm uppercase tracking-[0.2em] text-foreground/70">
-              GitHub
-            </p>
+        <ul
+          aria-label="Liens utiles"
+          className="col-span-12 flex flex-col gap-4 text-lg md:col-span-4 md:pt-6"
+        >
+          <li>
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block text-foreground underline underline-offset-4 hover:text-accent"
+              className="inline-flex items-center gap-3 text-foreground/85 transition-colors hover:text-accent"
             >
-              github.com/Sekououolo
+              GitHub
+              <span aria-hidden="true">→</span>
               <span className="sr-only"> (nouvel onglet)</span>
             </a>
-          </div>
-
+          </li>
           {profile.linkedin && (
-            <div>
-              <p className="text-sm uppercase tracking-[0.2em] text-foreground/70">
-                LinkedIn
-              </p>
+            <li>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-block text-foreground underline underline-offset-4 hover:text-accent"
+                className="inline-flex items-center gap-3 text-foreground/85 transition-colors hover:text-accent"
               >
-                Mon profil
+                LinkedIn
+                <span aria-hidden="true">→</span>
                 <span className="sr-only"> (nouvel onglet)</span>
               </a>
-            </div>
+            </li>
           )}
-        </div>
+        </ul>
 
-        <ContactForm />
+        <div className="col-span-12 border-t border-line pt-14">
+          <ContactForm />
+        </div>
       </div>
     </section>
   );
