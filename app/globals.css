@@ -112,3 +112,17 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ───────── Indicateur de défilement ───────── */
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.scroll-line {
+  animation: scroll-line 2.4s ease-in-out infinite;
+}
