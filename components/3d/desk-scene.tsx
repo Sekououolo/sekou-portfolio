@@ -5,10 +5,11 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, useGLTF } from "@react-three/drei";
 import { Box3, PerspectiveCamera, Vector3 } from "three";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import type { ScreenAnchor } from "./screen-anchor";
 
 // Nom du groupe des écrans, relevé dans le modèle.
 const SCREEN_NAME = "Dual_Monitors_on_sit-stand_arm";
-// Les écrans regardent vers l'arrière du modèle : la caméra doit se placer de ce côté.
+// Les écrans regardent vers l'arrière du modèle : la caméra se place de ce côté.
 const FLIP_SCREEN_FACING = true;
 // Marge autour du bureau au départ : 1.15 = 15 % d'air.
 const START_MARGIN = 1.15;
@@ -22,6 +23,7 @@ type Plan = {
   end: Vector3;
   sceneCenter: Vector3;
   screenCenter: Vector3;
+  screenBox: Box3;
 };
 
 function Desk() {
@@ -29,7 +31,13 @@ function Desk() {
   return <primitive object={scene} />;
 }
 
-function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
+function CameraRig({
+  progress,
+  anchor,
+}: {
+  progress: MutableRefObject<number>;
+  anchor: MutableRefObject<ScreenAnchor>;
+}) {
   const { camera, scene, size } = useThree();
   const reducedMotion = useReducedMotion();
   const plan = useRef<Plan | null>(null);
@@ -37,8 +45,8 @@ function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
   const smooth = useRef(0);
   const pos = useMemo(() => new Vector3(), []);
   const look = useMemo(() => new Vector3(), []);
+  const corner = useMemo(() => new Vector3(), []);
 
-  // Calcule les positions à partir de la taille réelle du bureau et de la forme de la fenêtre.
   const computePlan = (): Plan | null => {
     const screen = scene.getObjectByName(SCREEN_NAME);
     if (!screen) return null;
@@ -51,7 +59,6 @@ function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
     const screenCenter = screenBox.getCenter(new Vector3());
     const screenSize = screenBox.getSize(new Vector3());
 
-    // Direction horizontale dans laquelle la caméra doit regarder les écrans.
     const facing = new Vector3();
     screen.getWorldDirection(facing);
     facing.y = 0;
@@ -74,11 +81,37 @@ function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
     start.y = screenCenter.y;
     const end = screenCenter.clone().addScaledVector(facing, screenMax * ZOOM_FACTOR);
 
-    return { start, end, sceneCenter, screenCenter };
+    return { start, end, sceneCenter, screenCenter, screenBox };
+  };
+
+  // Projette la boîte des écrans sur la zone 3D, en pixels.
+  const projectAnchor = (box: Box3) => {
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+
+    for (const x of [box.min.x, box.max.x]) {
+      for (const y of [box.min.y, box.max.y]) {
+        for (const z of [box.min.z, box.max.z]) {
+          corner.set(x, y, z).project(camera);
+          minX = Math.min(minX, corner.x);
+          maxX = Math.max(maxX, corner.x);
+          minY = Math.min(minY, corner.y);
+          maxY = Math.max(maxY, corner.y);
+        }
+      }
+    }
+
+    const a = anchor.current;
+    a.x = ((minX + maxX) / 2 + 1) / 2 * size.width;
+    a.y = (1 - (minY + maxY) / 2) / 2 * size.height;
+    a.w = ((maxX - minX) / 2) * size.width;
+    a.h = ((maxY - minY) / 2) * size.height;
+    a.ready = true;
   };
 
   useFrame((_, delta) => {
-    // Recalcul uniquement quand la taille de la fenêtre change, ou au premier rendu.
     const key = `${size.width}x${size.height}`;
     if (!plan.current || planKey.current !== key) {
       const next = computePlan();
@@ -88,7 +121,7 @@ function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
     }
     const p = plan.current;
 
-    // Lissage indépendant de la fréquence d'images : le mouvement suit le défilement avec inertie.
+    // Lissage indépendant de la fréquence d'images.
     // Avec « réduire les animations », la caméra reste sur le cadrage de départ.
     const target = reducedMotion ? 0 : progress.current;
     smooth.current += (target - smooth.current) * (1 - Math.exp(-DAMPING * delta));
@@ -102,6 +135,9 @@ function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
     camera.position.copy(pos);
     camera.up.set(0, 1, 0);
     camera.lookAt(look);
+    camera.updateMatrixWorld();
+
+    projectAnchor(p.screenBox);
   });
 
   return null;
@@ -109,8 +145,10 @@ function CameraRig({ progress }: { progress: MutableRefObject<number> }) {
 
 export default function DeskScene({
   progress,
+  anchor,
 }: {
   progress: MutableRefObject<number>;
+  anchor: MutableRefObject<ScreenAnchor>;
 }) {
   return (
     <Canvas
@@ -124,7 +162,7 @@ export default function DeskScene({
       <directionalLight position={[3, 5, 3]} intensity={1.4} />
       <Suspense fallback={null}>
         <Desk />
-        <CameraRig progress={progress} />
+        <CameraRig progress={progress} anchor={anchor} />
         <Environment preset="city" />
       </Suspense>
     </Canvas>
